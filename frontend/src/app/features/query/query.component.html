@@ -1,0 +1,139 @@
+<section class="query-section card glass">
+  <h2 class="section-title">O que você quer saber?</h2>
+  <p class="hint">Faça qualquer pergunta sobre os dados da loja em português — vendas, receitas, clientes, tendências. A IA gera a análise na hora.</p>
+
+  @if (history.length > 0) {
+    <div class="suggested history">
+      <span class="suggested-label">Últimas perguntas:</span>
+      <div class="chips">
+        @for (q of history; track q) {
+          <button type="button" class="chip chip-history" (click)="setQuery(q)" [disabled]="loading">
+            {{ q }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="form">
+    <textarea
+      [(ngModel)]="query"
+      placeholder="Ex.: Receita por plataforma no último trimestre, top 20 jogos por faturamento, clientes por região..."
+      rows="3"
+      [disabled]="loading"
+      (keydown.control.enter)="submit()"
+    ></textarea>
+    <button type="button" class="btn-primary" (click)="submit()" [disabled]="loading || !query.trim()">
+      @if (loading) {
+        <span class="spinner" aria-hidden="true"></span>
+        Buscando...
+      } @else {
+        Buscar
+      }
+    </button>
+  </div>
+  <p class="shortcut">Ctrl+Enter para enviar</p>
+</section>
+
+@if (loading) {
+  <section class="result-section card glass skeleton-section" aria-busy="true">
+    <div class="skeleton skeleton-title"></div>
+    <div class="skeleton skeleton-line w80"></div>
+    <div class="skeleton skeleton-line w60"></div>
+    <div class="skeleton skeleton-line w90"></div>
+    <div class="skeleton skeleton-table"></div>
+  </section>
+}
+
+@if (error) {
+  <div class="message error card glass" role="alert">
+    <strong>Erro</strong> — {{ error }}
+  </div>
+}
+
+@if (response && !error) {
+  <section class="result-section card glass">
+    <h3 class="result-title">Sua pergunta</h3>
+    <p class="natural-query">{{ response.natural_language_query }}</p>
+
+    @if (response.interpretation?.trim()) {
+      <div class="interpretation-block">
+        <h4 class="interpretation-title">O que entendi e pesquisei</h4>
+        <p class="interpretation-text">{{ response.interpretation }}</p>
+      </div>
+    }
+
+    <div class="tabs">
+      <button type="button" class="tab" [class.active]="activeTab === 'resultado'" (click)="setTab('resultado')">
+        Resultado
+      </button>
+      <button type="button" class="tab" [class.active]="activeTab === 'json'" (click)="setTab('json')">
+        JSON
+      </button>
+      <button type="button" class="tab" [class.active]="activeTab === 'sql'" (click)="setTab('sql')">
+        SQL
+      </button>
+    </div>
+
+    @if (activeTab === 'resultado') {
+      <div class="tab-content">
+        @if (isGrouped) {
+          <div class="grouped">
+            @for (key of groupKeys; track key) {
+              <div class="group-block">
+                <h4 class="group-name">{{ key }}</h4>
+                <ul class="group-list">
+                  @for (item of itemsForGroup(key); track $index) {
+                    <li>{{ itemLabel(item) }}</li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="table-wrap">
+            @if (dataList.length > 0 && tableKeys.length > 0) {
+              <table>
+                <thead>
+                  <tr>
+                    @for (key of tableKeys; track key) {
+                      <th>{{ key }}</th>
+                    }
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (row of dataList; track $index) {
+                    <tr>
+                      @for (key of tableKeys; track key) {
+                        <td>{{ getCellValue(row, key) }}</td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            } @else {
+              <p class="muted">Nenhum registro retornado.</p>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (activeTab === 'json') {
+      <div class="tab-content json-content">
+        <div class="json-toolbar">
+          <button type="button" class="btn-copy" (click)="copyJson()">
+            {{ copyFeedback ? 'Copiado!' : 'Copiar JSON' }}
+          </button>
+        </div>
+        <pre class="json-block">{{ response.results_json }}</pre>
+      </div>
+    }
+
+    @if (activeTab === 'sql') {
+      <div class="tab-content">
+        <pre class="sql-block">{{ response.sql_query }}</pre>
+      </div>
+    }
+  </section>
+}

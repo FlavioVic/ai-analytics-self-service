@@ -1,0 +1,53 @@
+// Tokens de design e estilos globais (cores, fontes, bordas)
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Paleta inspirada na Steam: azul escuro, superfícies azuladas, destaque em azul claro
+:root {
+  --bg: #1b2838;
+  --bg-overlay: rgba(27, 40, 56, 0.92);
+  --surface: rgba(42, 71, 94, 0.9);
+  --surface-solid: #2a475e;
+  --border: rgba(199, 213, 224, 0.12);
+  --text: #ffffff;
+  --text-muted: #f0f0f0;
+  --accent: #66c0f4;
+  --accent-hover: #8bb4d4;
+  --accent-soft: rgba(102, 192, 244, 0.2);
+  --success: #5c7e10;
+  --error: #a34d4d;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --glass: rgba(199, 213, 224, 0.05);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: #1b2838 url("assets/images/museu-bg.png") center center / cover no-repeat fixed;
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+input,
+textarea,
+button {
+  font-family: inherit;
+}
+
+a {
+  color: var(--text);
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}

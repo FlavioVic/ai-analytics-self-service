@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Lint & Test
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: gamestore
+          POSTGRES_PASSWORD: gamestore
+          POSTGRES_DB: gamestore
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      POSTGRES_USER: gamestore
+      POSTGRES_PASSWORD: gamestore
+      POSTGRES_DB: gamestore
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
+      # Tests mock the Gemini API — no real key needed
+      GOOGLE_API_KEY: dummy-key-tests-mock-gemini
+      GOOGLE_MODEL: gemini-2.5-flash
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Lint (ruff)
+        run: ruff check app tests
+
+      - name: Test
+        run: pytest --tb=short

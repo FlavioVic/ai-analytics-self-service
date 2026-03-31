@@ -1,0 +1,11 @@
+# Serviço frontend; proxy /api repassado para BACKEND_URL.
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ai_analytics_frontend
+    ports:
+      - "4200:80"
+    environment:
+      - BACKEND_URL=${BACKEND_URL:-http://localhost:8000}
