@@ -6,8 +6,9 @@ from fastapi.responses import JSONResponse
 
 from app.api import routes_query, routes_segments, routes_sync
 from app.core.config import settings
-from app.core.database import create_tables
+from app.core.database import create_tables, engine
 from app.core.logger import log
+from app.core.readonly_role import ensure_readonly_role
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -69,6 +70,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
 def on_startup() -> None:
     log.info("Iniciando {}...", settings.APP_NAME)
     create_tables()
+    ensure_readonly_role(engine)
     log.info("Aplicação pronta.")
 
 
