@@ -1,5 +1,6 @@
 # Configuração da aplicação: variáveis de ambiente (.env) e limites de segurança
 from functools import lru_cache
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -39,7 +40,7 @@ class Settings(BaseSettings):
 
 
 # Retorna instância única de Settings (cache)
-@lru_cache()
+@lru_cache
 def get_settings() -> Settings:
     return Settings()
 

@@ -1,6 +1,7 @@
 # Modelo: categoria (gênero do jogo: Ação, RPG, FPS, etc.)
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
+
 from app.core.database import Base
 
 

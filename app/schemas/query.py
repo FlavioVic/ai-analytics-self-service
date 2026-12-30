@@ -1,4 +1,4 @@
-from typing import Any, Dict
+from typing import Any
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -28,6 +28,6 @@ class QueryRequest(BaseModel):
 class QueryResponse(BaseModel):
     natural_language_query: str
     sql_query: str
-    results: Dict[str, Any]
+    results: dict[str, Any]
     results_json: str
     interpretation: str = ""

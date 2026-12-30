@@ -5,7 +5,6 @@ Segment names are derived from the cluster profiles rather than being
 generic labels — a cluster with high monetary value and low recency
 gets a more meaningful name than "Segment 1".
 """
-import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler

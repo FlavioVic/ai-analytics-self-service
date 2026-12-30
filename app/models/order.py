@@ -1,7 +1,8 @@
 # Modelo: pedido (status completed/cancelled/refunded; payment_method; total_amount)
-from sqlalchemy import Column, Integer, DateTime, ForeignKey, String, Float
+from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
+
 from app.core.database import Base
 
 

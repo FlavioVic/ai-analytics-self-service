@@ -9,14 +9,14 @@ engine = create_engine(settings.database_url)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
-import app.models.category  # noqa: F401 — registra tabelas para create_all
-import app.models.customer  # noqa: F401
-import app.models.customer_segment  # noqa: F401
-import app.models.product  # noqa: F401
-import app.models.platform  # noqa: F401
-import app.models.product_platform_price  # noqa: F401
-import app.models.order  # noqa: F401
-import app.models.order_item  # noqa: F401
+import app.models.category  # noqa: E402, F401 — registra tabelas para create_all
+import app.models.customer  # noqa: E402, F401
+import app.models.customer_segment  # noqa: E402, F401
+import app.models.order  # noqa: E402, F401
+import app.models.order_item  # noqa: E402, F401
+import app.models.platform  # noqa: E402, F401
+import app.models.product  # noqa: E402, F401
+import app.models.product_platform_price  # noqa: E402, F401
 
 
 # Generator de sessão: injetado nas rotas via Depends(get_db)

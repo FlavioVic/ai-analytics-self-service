@@ -53,7 +53,7 @@ class SQLAlchemyQueryExecutor(QueryExecutorPort):
             if len(rows) == settings.MAX_SQL_ROWS:
                 log.warning("Resultado truncado no limite de %s linhas", settings.MAX_SQL_ROWS)
 
-            return [dict(zip(columns, row)) for row in rows]
+            return [dict(zip(columns, row, strict=True)) for row in rows]
 
         except (UnsafeQueryError, QueryExecutionError):
             raise
