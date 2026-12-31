@@ -1,16 +1,17 @@
+
 from pydantic import BaseModel
-from typing import Optional
+
 
 class SegmentBase(BaseModel):
     segment_name: str
-    description: Optional[str] = None
+    description: str | None = None
 
 class SegmentCreate(SegmentBase):
     pass
 
 class SegmentUpdate(BaseModel):
-    segment_name: Optional[str] = None
-    description: Optional[str] = None
+    segment_name: str | None = None
+    description: str | None = None
 
 class Segment(SegmentBase):
     id: int

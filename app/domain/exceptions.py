@@ -1,4 +1,4 @@
-class DomainException(Exception):
+class DomainException(Exception):  # noqa: N818 — nome público usado nas rotas
     """Base class for all domain exceptions."""
 
 

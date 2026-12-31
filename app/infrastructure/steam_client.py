@@ -1,5 +1,6 @@
 # Cliente Steam Web API (GetAppList). Troque a fonte (Steam, etc.) e a IA continua respondendo no mesmo formato.
 import httpx
+
 from app.core.config import settings
 from app.core.logger import log
 

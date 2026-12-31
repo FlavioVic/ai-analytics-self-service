@@ -1,7 +1,8 @@
 # Modelo: preço do jogo por plataforma (um jogo pode ter preços diferentes por plataforma)
-from sqlalchemy import Column, Integer, Float, ForeignKey, UniqueConstraint, DateTime
+from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, UniqueConstraint
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
+
 from app.core.database import Base
 
 

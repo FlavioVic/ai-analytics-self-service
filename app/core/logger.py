@@ -1,5 +1,6 @@
 # Logger da aplicação (loguru): saída colorida em stdout
 import sys
+
 from loguru import logger
 
 

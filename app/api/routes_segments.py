@@ -1,4 +1,3 @@
-from typing import List
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
@@ -34,7 +33,7 @@ def run_segmentation_job(
     return {"message": f"Segmentação de clientes iniciada em background ({num_segments} segmentos)."}
 
 
-@router.get("/segments/", response_model=List[segment_schema.Segment])
+@router.get("/segments/", response_model=list[segment_schema.Segment])
 def list_segments(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)) -> list:
     return db.query(CustomerSegment).offset(skip).limit(limit).all()
 
