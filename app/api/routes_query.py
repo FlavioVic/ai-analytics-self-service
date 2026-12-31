@@ -1,7 +1,6 @@
 import json
 
-from fastapi import APIRouter, Depends
-from fastapi.exceptions import RequestValidationError
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.application.use_cases.natural_language_query_use_case import NaturalLanguageQueryUseCase
@@ -11,7 +10,6 @@ from app.infrastructure.ai.gemini_adapter import GeminiAdapter
 from app.infrastructure.db.query_executor import SQLAlchemyQueryExecutor
 from app.infrastructure.db.schema_inspector import SQLAlchemySchemaInspector
 from app.schemas.query import QueryRequest, QueryResponse
-from fastapi import HTTPException
 
 router = APIRouter()
 
@@ -36,11 +34,11 @@ def run_natural_language_query(
     try:
         result = use_case.execute(request.natural_language_query)
     except UnsafeQueryError as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     except AIServiceError as exc:
-        raise HTTPException(status_code=503, detail=str(exc))
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     except QueryExecutionError as exc:
-        raise HTTPException(status_code=422, detail=str(exc))
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     return QueryResponse(
         natural_language_query=result.natural_language_query,

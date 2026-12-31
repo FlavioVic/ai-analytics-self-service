@@ -1,12 +1,14 @@
 # Exporta módulos para "from app.models import category, platform, ..."
-from . import category
-from . import customer
-from . import customer_segment
-from . import product
-from . import platform
-from . import product_platform_price
-from . import order
-from . import order_item
+from . import (
+    category,
+    customer,
+    customer_segment,
+    order,
+    order_item,
+    platform,
+    product,
+    product_platform_price,
+)
 
 __all__ = [
     "category",

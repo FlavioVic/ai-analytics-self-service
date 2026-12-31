@@ -1,6 +1,7 @@
 # Modelo: plataforma de venda (PC/Steam, PlayStation, Xbox, Nintendo, etc.)
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
+
 from app.core.database import Base
 
 

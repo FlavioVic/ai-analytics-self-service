@@ -1,5 +1,6 @@
 # Configuração da aplicação: variáveis de ambiente (.env) e limites de segurança
 from functools import lru_cache
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -33,9 +34,13 @@ class Settings(BaseSettings):
     MAX_SQL_ROWS: int = 10000
     SQL_TIMEOUT_SECONDS: int = 60
 
+    # Papel do Postgres sem privilégios de escrita usado para rodar o SQL gerado
+    # pela IA. Vazio desliga a troca de papel (a transação continua só leitura).
+    SQL_READONLY_ROLE: str = "gamestore_readonly"
+
 
 # Retorna instância única de Settings (cache)
-@lru_cache()
+@lru_cache
 def get_settings() -> Settings:
     return Settings()
 

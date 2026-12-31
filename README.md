@@ -66,7 +66,8 @@ The backend follows **Clean (Hexagonal) Architecture**. The core business logic 
 |---|---|
 | Ports & Adapters | `NLToSQLPort` decouples the use case from Gemini — swap to any LLM without touching business logic |
 | Schema discovery at runtime | `SQLAlchemySchemaInspector` introspects the live DB and injects DDL into the prompt — no hardcoded schema |
-| SQL safety validator | Strips comments, blocks multi-statements, only allows `SELECT` — prevents prompt-injection attacks |
+| SQL safety validator | Strips comments, blocks multi-statements, dangerous server functions, `SELECT … INTO` and row locks; allows only `SELECT`/`WITH` |
+| Read-only execution | AI-generated SQL runs in a `READ ONLY` transaction under a role with `SELECT` only (`SQL_READONLY_ROLE`), with a statement timeout and a row cap, so even a query that slips past the validator cannot write or read server files |
 | RFM via single SQL | Aggregation done in the DB (not in-memory with pandas) — scales to millions of orders |
 | Segmentation atomicity | All cluster upserts run in a single transaction with rollback on error |
 
